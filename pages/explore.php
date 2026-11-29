@@ -1,10 +1,16 @@
 <?php
+require_once __DIR__ . "/../config/auth.php";
 require_once __DIR__ . "/../repositories/posts-repository.php";
-$posts = getPosts();
+$q = trim($_GET["q"] ?? "");
+$sort = in_array($_GET["sort"] ?? "", ["asc", "desc"], true) ? $_GET["sort"] : "";
+$sortAsc = $sort === "asc" ? "" : "asc";
+$sortDesc = $sort === "desc" ? "" : "desc";
+$posts = $q !== "" ? searchPosts($q, $sort) : getPosts($sort);
+$themeClass = applyTheme(currentUser());
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="<?= $themeClass ?>">
 
 <head>
    <meta charset="UTF-8">
@@ -36,11 +42,16 @@ $posts = getPosts();
       <?php require_once __DIR__ . "/../components/sidebar.php" ?>
       <div>
          <div class="search">
-            <input class="searchInput" type="Search" placeholder="Search">
+            <form method="get" action="/pages/explore.php" style="margin:0;display:contents;">
+               <input class="searchInput" type="search" name="q" placeholder="Search" value="<?= htmlspecialchars($q) ?>">
+               <?php if ($sort !== ""): ?>
+                  <input type="hidden" name="sort" value="<?= $sort ?>">
+               <?php endif; ?>
+            </form>
             <span class="search-tools">
-               <i class="fa-solid fa-filter"></i>
-               <i class="fa-solid fa-arrow-up-wide-short"></i>
-               <i class="fa-solid fa-arrow-down-wide-short"></i>
+               <a href="/pages/type-page.php" style="color: black;"><i class="fa-solid fa-filter"></i></a>
+               <a href="/pages/explore.php?<?= http_build_query(array_filter(["q" => $q, "sort" => $sortAsc])) ?>" title="Urutkan A-Z" class="<?= $sort === "asc" ? "sort-active" : "" ?>"><i class="fa-solid fa-arrow-up-wide-short"></i></a>
+               <a href="/pages/explore.php?<?= http_build_query(array_filter(["q" => $q, "sort" => $sortDesc])) ?>" title="Urutkan Z-A" class="<?= $sort === "desc" ? "sort-active" : "" ?>"><i class="fa-solid fa-arrow-down-wide-short"></i></a>
             </span>
          </div>
          <?php require_once __DIR__ . "/../components/posts.php"; ?>

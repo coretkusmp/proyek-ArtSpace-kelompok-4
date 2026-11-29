@@ -10,3 +10,53 @@
    --cancel: #FF2525;
    --cancel-hover: #CB2525;
 }
+html.dark {
+   --biru-muda-pucat: #1a2332;
+   --button-blue: #3b82f6;
+   --button-blue-hover: #2563eb;
+   --search-gray: #4b5563;
+   --artSpace: #60a5fa;
+   --newa: #1e3a5f;
+   --footer-cyan: #1a2332;
+   --footer-footer: #111827;
+   --cancel: #ef4444;
+   --cancel-hover: #dc2626;
+}
+
+html.dark body {
+   background-color: #0f172a;
+   color: #e2e8f0;
+}
+
+html.dark nav {
+   background-color: #1e293b;
+   border-color: #334155;
+}
+
+html.dark nav ul a li.defaultButton {
+   color: #e2e8f0;
+}
+
+html.dark nav ul a li.defaultButton:hover {
+   color: #60a5fa;
+}
+
+html.dark .content .sidebar {
+   background-color: #1e293b;
+   border-color: #334155;
+}
+
+html.dark .content .sidebar ul a li {
+   color: #e2e8f0;
+}
+
+html.dark .content .sidebar ul a {
+   border-color: #334155;
+}
+
+html.dark .bg-ocean,
+html.dark .bg-starry-night,
+html.dark .bg-fish {
+   background-color: rgba(15, 23, 42, 0.7);
+   background-blend-mode: darken;
+}

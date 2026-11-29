@@ -1,3 +1,7 @@
+<?php
+require_once __DIR__ . '/../config/auth.php';
+$navUser = currentUser();
+?>
 <nav>
       
    <ul>
@@ -37,17 +41,33 @@
          </li>
       </a>
 
-      <a href="/pages/auth/login.php">
-         <li class="loginSignUpButton">
-            Log in
-         </li>
-      </a>
+      <?php if ($navUser): ?>
+         <a href="/pages/settings/profile.php">
+            <li class="loginSignUpButton user-nav">
+               <?php if (!empty($navUser['profile_picture'])): ?>
+                  <img src="<?= htmlspecialchars($navUser['profile_picture']) ?>" alt="" class="nav-avatar">
+               <?php endif; ?>
+               <?= htmlspecialchars($navUser['username']) ?>
+            </li>
+         </a>
+         <a href="/actions/auth/logout.php">
+            <li class="loginSignUpButton">
+               Logout
+            </li>
+         </a>
+      <?php else: ?>
+         <a href="/pages/auth/login.php">
+            <li class="loginSignUpButton">
+               Log in
+            </li>
+         </a>
 
-      <a href="/pages/auth/signup.php">
-         <li class="loginSignUpButton">
-            Sign up
-         </li>
-      </a>
+         <a href="/pages/auth/signup.php">
+            <li class="loginSignUpButton">
+               Sign up
+            </li>
+         </a>
+      <?php endif; ?>
 
    </ul>
 

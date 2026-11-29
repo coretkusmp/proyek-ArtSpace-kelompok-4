@@ -1,14 +1,18 @@
-<?php 
-
+<?php
+require_once __DIR__ . "/../../config/auth.php";
+requireLogin();
+$user = currentUser();
+$enabled = !empty($user['notifications_enabled']);
+$muted = !empty($user['notifications_muted']);
+$themeClass = applyTheme($user);
 ?>
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="<?= $themeClass ?>">
 
 <head>
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Profile - ArtSpace</title>
+   <title>Notifications - ArtSpace</title>
 
    <!-- font -->
    <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,10 +36,16 @@
    <div class="content">
       <?php require_once __DIR__ . "/../../components/sidebar.php" ?>
       <div class="mainContent">
-         <form action="">
+         <form action="/actions/users/update-notifications.php" method="post">
             <ul class="setting-options">
-               <li>Nyalakan notifikasi<input class="checkbox" type="checkbox" name="" id=""><div class="slider"><div class="circle"></div></div></li>
-               <li>Senyapkan notifikasi<input class="checkbox" type="checkbox" name="" id=""><div class="slider"><div class="circle"></div></div></li>
+               <li>Nyalakan notifikasi
+                  <input class="checkbox" type="checkbox" name="notifications_enabled" <?= $enabled ? 'checked' : '' ?> onchange="this.form.submit()">
+                  <div class="slider"><div class="circle"></div></div>
+               </li>
+               <li>Senyapkan notifikasi
+                  <input class="checkbox" type="checkbox" name="notifications_muted" <?= $muted ? 'checked' : '' ?> onchange="this.form.submit()">
+                  <div class="slider"><div class="circle"></div></div>
+               </li>
             </ul>
          </form>
       </div>

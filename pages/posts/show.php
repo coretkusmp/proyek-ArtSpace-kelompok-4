@@ -1,19 +1,37 @@
 <?php
-
+require_once __DIR__ . "/../../config/auth.php";
 require_once __DIR__ . "/../../repositories/posts-repository.php";
 
-$post = getPost($_GET['id']);
+$postId = (int) ($_GET['id'] ?? 0);
+$post = getPost($postId);
+
+if (!$post) {
+    header('Location: /pages/home.php');
+    exit;
+}
+
+incrementView($postId);
+$post = getPost($postId);
+
 $title = $post['title'];
+$userVote = 0;
+if (isLoggedIn()) {
+    $userVote = getUserVote($_SESSION['user_id'], $postId);
+}
 
+$types = [];
+if (!empty($post['types'])) {
+    $types = is_string($post['types']) ? explode(',', $post['types']) : (array) $post['types'];
+}
+$themeClass = applyTheme(currentUser());
 ?>
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="<?= $themeClass ?>">
 
 <head>
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title><?= $title ?></title>
+   <title><?= htmlspecialchars($title) ?></title>
 
    <!-- font -->
    <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,31 +58,47 @@ $title = $post['title'];
       <ul class="mainContent">
          <li>
             <div class="image">
-               <img src="<?= $post['picture'] ?>" alt="">
+               <img src="<?= htmlspecialchars($post['picture']) ?>" alt="">
             </div>
          </li>
          <li>
             <div class="description">
-               <h1><?= $post['title'] ?></h1>
-               <h2><?= $post['description'] ?? '' ?></h2>
+               <h1><?= htmlspecialchars($post['title']) ?></h1>
+               <h2><?= htmlspecialchars($post['description'] ?? '') ?></h2>
                <div class="tags">
                   <ul>
-                     <?php if (!empty($post['types'])): ?>
-                        <?php foreach ($post['types'] ?? '' as $tag): ?>
-                           <li><?= $tag ?></li>
-                        <?php endforeach; ?>
-                     <?php endif; ?>
+                     <?php foreach ($types as $tag): ?>
+                        <li><?= htmlspecialchars(trim($tag)) ?></li>
+                     <?php endforeach; ?>
 
                      <ul class="userInteraction">
                         <span class="upDownVote">
-                           <li><button><i class="fa-solid fa-angle-up"></i> <p><?= $post['upvote'] ?></p></button>
+                           <li>
+                              <?php if (isLoggedIn()): ?>
+                              <form method="post" action="/actions/posts/vote.php" style="display:inline">
+                                 <input type="hidden" name="post_id" value="<?= $postId ?>">
+                                 <input type="hidden" name="vote" value="1">
+                                 <button type="submit"><i class="fa-solid fa-angle-up"></i> <p><?= (int) $post['upvote'] ?></p></button>
+                              </form>
+                              <?php else: ?>
+                              <a href="/pages/auth/login.php"><button type="button"><i class="fa-solid fa-angle-up"></i> <p><?= (int) $post['upvote'] ?></p></button></a>
+                              <?php endif; ?>
                               <p></p>
                            </li>
-                           <li><button><i class="fa-solid fa-angle-down"></i> <p><?= $post['downvote'] ?></p></button>
+                           <li>
+                              <?php if (isLoggedIn()): ?>
+                              <form method="post" action="/actions/posts/vote.php" style="display:inline">
+                                 <input type="hidden" name="post_id" value="<?= $postId ?>">
+                                 <input type="hidden" name="vote" value="-1">
+                                 <button type="submit"><i class="fa-solid fa-angle-down"></i> <p><?= (int) $post['downvote'] ?></p></button>
+                              </form>
+                              <?php else: ?>
+                              <a href="/pages/auth/login.php"><button type="button"><i class="fa-solid fa-angle-down"></i> <p><?= (int) $post['downvote'] ?></p></button></a>
+                              <?php endif; ?>
                               <p></p>
                            </li>
                         </span>
-                        <li class="share"><button><i class="fa-solid fa-share-nodes"></i></button></li>
+                        <li class="share"><button type="button"><i class="fa-solid fa-share-nodes"></i></button></li>
                      </ul>
                   </ul>
                </div>

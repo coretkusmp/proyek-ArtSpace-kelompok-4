@@ -1,10 +1,12 @@
-<?php 
+<?php
+require_once __DIR__ . "/../config/auth.php";
 require_once __DIR__ . "/../repositories/posts-repository.php";
-$posts = getPosts(); 
+$posts = getPosts();
+$themeClass = applyTheme(currentUser());
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="<?= $themeClass ?>">
 
 <head>
    <meta charset="UTF-8">

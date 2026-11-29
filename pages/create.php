@@ -1,17 +1,15 @@
 <?php
-require_once __DIR__ . "/../repositories/posts-repository.php";
-$posts = getPosts();
-
-session_start();
+require_once __DIR__ . "/../config/auth.php";
+requireLogin();
 
 $errors = $_SESSION['errors'] ?? [];
 $old = $_SESSION['old'] ?? [];
-
-unset($_SESSION['errors'], $_SESSION['old'])
+unset($_SESSION['errors'], $_SESSION['old']);
+$themeClass = applyTheme(currentUser());
+$selectedTypes = $old['types'] ?? [];
 ?>
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="<?= $themeClass ?>">
 
 <head>
    <meta charset="UTF-8">
@@ -41,31 +39,34 @@ unset($_SESSION['errors'], $_SESSION['old'])
    <div class="content">
       <?php require_once __DIR__ . "/../components/sidebar.php" ?>
       <div class="mainContent">
-         <form method="post" action="" enctype="multipart/form-data">
+         <form method="post" action="/actions/posts/store.php" enctype="multipart/form-data" id="createForm">
             <div class="form-header">
                <label class="inputImage">Upload Image</label>
-               <input type="file" class="inputImage" id="inputImage" accept="image/png, image/jpg, image/jpeg">
+               <input type="file" class="inputImage" id="inputImage" name="picture" accept="image/png, image/jpg, image/jpeg, image/webp">
+               <?php if (!empty($errors['picture'])): ?><small class="error"><?= htmlspecialchars($errors['picture']) ?></small><?php endif; ?>
                <img src="#" id="previewImage" alt="">
                <ul>
-                  <li><label for="">Title</label> <input name="title" type="text"></li>
-                  <li><label for="">Description</label> <textarea name="description"></textarea></li>
+                  <li><label for="">Title</label> <input name="title" type="text" value="<?= htmlspecialchars($old['title'] ?? '') ?>">
+                  <?php if (!empty($errors['title'])): ?><small class="error"><?= htmlspecialchars($errors['title']) ?></small><?php endif; ?>
+                  </li>
+                  <li><label for="">Description</label> <textarea name="description"><?= htmlspecialchars($old['description'] ?? '') ?></textarea></li>
                </ul>
             </div>
             <div class="tags">
                <label for="">Tag</label>
                <ul>
-                  <li  onclick="toggleTag(0)" class="tag" value="StreetWear">StreetWear</li>
-                  <li onclick="toggleTag(1)" class="tag" value="Ilustrasi">Ilustrasi</li>
-                  <li onclick="toggleTag(2)" class="tag" value="3D">3D</li>
-                  <li onclick="toggleTag(3)" class="tag" value="Foto Alam">Foto Alam</li>
-                  <li onclick="toggleTag(4)" class="tag" value="Anime & Karakter">Anime & Karakter</li>
-                  <li onclick="toggleTag(5)" class="tag" value="Karya Kreatif">Karya Kreatif</li>
-                  <li onclick="toggleTag(6)" class="tag" value="Seni Digital">Seni Digital</li>
-                  <li onclick="toggleTag(7)" class="tag" value="Wallpaper">Wallpaper</li>
+                  <?php
+                  $allTags = ['Streetwear','Ilustrasi','3D','Foto Alam','Anime & Karakter','Karya Kreatif','Seni Digital','Wallpaper'];
+                  foreach ($allTags as $i => $tag):
+                     $sel = in_array($tag, $selectedTypes) ? ' selected' : '';
+                  ?>
+                  <li onclick="toggleTag(<?= $i ?>)" class="tag<?= $sel ?>" data-value="<?= htmlspecialchars($tag) ?>"><?= htmlspecialchars($tag) ?></li>
+                  <?php endforeach; ?>
                </ul>
+               <div id="typesInputs"></div>
             </div>
 
-            <span class="form-footer"><a href="">Cancel</a> <button type="submit">Upload</button></span>
+            <span class="form-footer"><a href="/pages/home.php">Cancel</a> <button type="submit">Upload</button></span>
          </form>
       </div>
    </div>

@@ -1,9 +1,12 @@
-<?php 
-
+<?php
+require_once __DIR__ . "/../../config/auth.php";
+requireLogin();
+$user = currentUser();
+$themeClass = applyTheme($user);
+$avatar = $user['profile_picture'] ?? '';
 ?>
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="<?= $themeClass ?>">
 
 <head>
    <meta charset="UTF-8">
@@ -34,18 +37,18 @@
       <div class="mainContent">
          <form action="">
             <ul>
-               <li class="profile"><img src="" alt="Profil"></li>
-               <li><p></p></li>
-               <li><p></p></li>
+               <li class="profile"><img src="<?= htmlspecialchars($avatar) ?>" alt="Profil"></li>
+               <li><p><?= htmlspecialchars($user['username']) ?></p></li>
+               <li><p><?= htmlspecialchars($user['email']) ?></p></li>
                <i class="fa-regular fa-camera"></i>
-               <li><input name="profile-picture" id="profile-picture" type="file" ></li>
+               <li><input name="profile-picture" id="profile-picture" type="file" style="display:none"></li>
             </ul>
             
             <ul class="footer-profile">
                <a href="edit-profile.php"><li><button type="button"><i></i> Edit Profil</button></li></a>
                <a href="/pages/admin.php"><li><button type="button"><i></i> Kelola Postingan</button></li></a>
-               <a href="#"><li><button type="button"><i></i> Logout</button></li></a>
-               <a href="#"><li><button type="button"><i></i> Delete Account</button></li></a>
+               <a href="/actions/auth/logout.php"><li><button type="button"><i></i> Logout</button></li></a>
+               <a href="/actions/users/delete-account.php" onclick="return confirm('Yakin hapus akun? Semua postingan akan ikut terhapus.')"><li><button type="button"><i></i> Delete Account</button></li></a>
             </ul>
          </form>
       </div>

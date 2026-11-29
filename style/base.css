@@ -347,3 +347,21 @@ input.searchInput::placeholder{
    background-color: black;
    color: white;
 }
+nav ul a li.user-nav {
+   display: flex;
+   align-items: center;
+   gap: 0.4vw;
+}
+
+nav ul a li.user-nav img.nav-avatar {
+   width: 1.8vw;
+   height: 1.8vw;
+   border-radius: 50%;
+   object-fit: cover;
+}
+
+small.error {
+   color: #ef4444;
+   font-size: 12px;
+   display: block;
+}

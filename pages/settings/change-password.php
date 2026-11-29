@@ -1,14 +1,17 @@
 <?php
-
+require_once __DIR__ . "/../../config/auth.php";
+requireLogin();
+$errors = $_SESSION['errors'] ?? [];
+unset($_SESSION['errors']);
+$themeClass = applyTheme(currentUser());
 ?>
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="<?= $themeClass ?>">
 
 <head>
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Profile - ArtSpace</title>
+   <title>Change Password - ArtSpace</title>
 
    <!-- font -->
    <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,13 +35,19 @@
    <div class="content">
       <?php require_once __DIR__ . "/../../components/sidebar.php" ?>
       <div class="mainContent">
-         <form action="" method="post" class="change-password">
+         <form action="/actions/users/change-password.php" method="post" class="change-password">
             <ul>
-               <li>Password lama<input type="text"></li>
-               <li>Password baru<input type="text"></li>
-               <li>Konfirmasi password baru<input type="text"></li>
+               <li>Password lama<input type="password" name="old_password">
+               <?php if (!empty($errors['old_password'])): ?><small class="error"><?= htmlspecialchars($errors['old_password']) ?></small><?php endif; ?>
+               </li>
+               <li>Password baru<input type="password" name="new_password">
+               <?php if (!empty($errors['new_password'])): ?><small class="error"><?= htmlspecialchars($errors['new_password']) ?></small><?php endif; ?>
+               </li>
+               <li>Konfirmasi password baru<input type="password" name="confirm_password">
+               <?php if (!empty($errors['confirm_password'])): ?><small class="error"><?= htmlspecialchars($errors['confirm_password']) ?></small><?php endif; ?>
+               </li>
                <a href="safety.php" class="cancel">cancel</a>
-               <input type="submit">
+               <input type="submit" value="Simpan">
             </ul>
          </form>
       </div>
