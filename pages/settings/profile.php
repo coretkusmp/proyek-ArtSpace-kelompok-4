@@ -42,10 +42,10 @@
             </ul>
             
             <ul class="footer-profile">
-               <a href="edit-profile.php"><li><button><i></i> Edit Profil</button></li></a>
-               <a href="#"><li><button><i></i> Kelola Postingan</button></li></a>
-               <a href="#"><li><button><i></i> Logout</button></li></a>
-               <a href="#"><li><button><i></i> Delete Account</button></li></a>
+               <a href="edit-profile.php"><li><button type="button"><i></i> Edit Profil</button></li></a>
+               <a href="#"><li><button type="button"><i></i> Kelola Postingan</button></li></a>
+               <a href="#"><li><button type="button"><i></i> Logout</button></li></a>
+               <a href="#"><li><button type="button"><i></i> Delete Account</button></li></a>
             </ul>
          </form>
       </div>
