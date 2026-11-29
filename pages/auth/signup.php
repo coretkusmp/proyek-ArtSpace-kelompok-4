@@ -1,20 +1,20 @@
-<?php 
-
-require_once __DIR__ . "/../../config/database.php";
+<?php
+require_once __DIR__ . "/../../config/auth.php";
 require_once __DIR__ . "/../../repositories/users-repository.php";
 require_once __DIR__ . "/../../validations/user-validation.php";
 
-session_start();
+if (isLoggedIn()) {
+    header('Location: /pages/home.php');
+    exit;
+}
 
 $errors = $_SESSION['errors'] ?? [];
 $old = $_SESSION['old'] ?? [];
-
-unset($_SESSION['errors'], $_SESSION['old'])
-
+unset($_SESSION['errors'], $_SESSION['old']);
+$themeClass = applyTheme();
 ?>
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="<?= $themeClass ?>">
 
 <head>
    <meta charset="UTF-8">
@@ -38,26 +38,27 @@ unset($_SESSION['errors'], $_SESSION['old'])
    <div class="title-and-form">
       <h1>ArtSpace</h1>
 
-      <form method="POST" action="">
+      <form method="POST" action="/actions/auth/signup.php">
          <div class="form-header">
             <div class="email-password-input">
                <label>Username:</label>
-               <input type="text" value="<?= $old['username'] ?? '' ?>" name="username">
+               <input type="text" value="<?= htmlspecialchars($old['username'] ?? '') ?>" name="username">
+               <?php if (!empty($errors['username'])): ?><small class="error"><?= htmlspecialchars($errors['username']) ?></small><?php endif; ?>
             </div>
             <div class="email-password-input">
                <label>Email:</label>
-               <input type="text" value="<?= $old['email'] ?? '' ?>" name="email">
+               <input type="text" value="<?= htmlspecialchars($old['email'] ?? '') ?>" name="email">
+               <?php if (!empty($errors['email'])): ?><small class="error"><?= htmlspecialchars($errors['email']) ?></small><?php endif; ?>
             </div>
             <div class="email-password-input">
                <label>Password:</label>
-               <input type="text" value="<?= $old['password'] ?? '' ?>" name="password">
+               <input type="password" name="password">
+               <?php if (!empty($errors['password'])): ?><small class="error"><?= htmlspecialchars($errors['password']) ?></small><?php endif; ?>
             </div>
          </div>
 
          <div class="form-footer">
-            <a href="">
-               <button>Sign Up</button>
-            </a>
+            <button type="submit">Sign Up</button>
             <div class="auth">
                <span>
                   <p>Already have account?</p><a href="login.php">Click here to Login!</a>

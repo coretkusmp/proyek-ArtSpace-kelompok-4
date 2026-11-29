@@ -3,3 +3,11 @@
    top: 1vw;
    padding-bottom: 1vw;
 }
+
+.search-tools a{
+   color: black;
+}
+
+.search-tools a.sort-active{
+   color: var(--button-blue);
+}

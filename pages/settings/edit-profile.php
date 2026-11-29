@@ -1,14 +1,19 @@
-<?php 
-
+<?php
+require_once __DIR__ . "/../../config/auth.php";
+requireLogin();
+$user = currentUser();
+$errors = $_SESSION['errors'] ?? [];
+unset($_SESSION['errors']);
+$themeClass = applyTheme($user);
+$avatar = $user['profile_picture'] ?? '';
 ?>
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="<?= $themeClass ?>">
 
 <head>
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Profile - ArtSpace</title>
+   <title>Edit Profile - ArtSpace</title>
 
    <!-- font -->
    <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,18 +37,22 @@
    <div class="content">
       <?php require_once __DIR__ . "/../../components/sidebar.php" ?>
       <div class="mainContent">
-      <form action="" method="post">
+      <form action="/actions/users/update-profile.php" method="post" enctype="multipart/form-data">
       <ul>
-         <li class="profile"><img src="" alt="Profil"></li>
-         <li><p></p></li>
-         <li><p></p></li>
+         <li class="profile"><img src="<?= htmlspecialchars($avatar) ?>" alt="Profil" id="previewProfile"></li>
+         <li><p><?= htmlspecialchars($user['username']) ?></p></li>
+         <li><p><?= htmlspecialchars($user['email']) ?></p></li>
          <i class="fa-regular fa-camera"></i>
-         <li><input name="profile-picture" id="profile-picture" type="file" ></li>
+         <li><input name="profile_picture" id="profile-picture" type="file" accept="image/*"></li>
       </ul>
 
       <ul class="footer-profile edit-profile">
-         <li>Ganti username <input type="text"></li>
-         <li>Ganti email <input type="text"></li>
+         <li>Ganti username <input type="text" name="username" value="<?= htmlspecialchars($user['username']) ?>">
+         <?php if (!empty($errors['username'])): ?><small class="error"><?= htmlspecialchars($errors['username']) ?></small><?php endif; ?>
+         </li>
+         <li>Ganti email <input type="text" name="email" value="<?= htmlspecialchars($user['email']) ?>">
+         <?php if (!empty($errors['email'])): ?><small class="error"><?= htmlspecialchars($errors['email']) ?></small><?php endif; ?>
+         </li>
       </ul>
       <button name="update" id="update-button" type="submit">Save</button>
       </form>

@@ -1,9 +1,10 @@
-<?php 
-
+<?php
+require_once __DIR__ . "/../../config/auth.php";
+requireLogin();
+$themeClass = applyTheme(currentUser());
 ?>
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="<?= $themeClass ?>">
 
 <head>
    <meta charset="UTF-8">

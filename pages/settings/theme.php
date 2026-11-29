@@ -1,14 +1,17 @@
-<?php 
-
+<?php
+require_once __DIR__ . "/../../config/auth.php";
+requireLogin();
+$user = currentUser();
+$isDark = ($user['theme'] ?? 'light') === 'dark';
+$themeClass = applyTheme($user);
 ?>
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="<?= $themeClass ?>">
 
 <head>
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Profile - ArtSpace</title>
+   <title>Theme - ArtSpace</title>
 
    <!-- font -->
    <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,9 +35,12 @@
    <div class="content">
       <?php require_once __DIR__ . "/../../components/sidebar.php" ?>
       <div class="mainContent">
-         <form action="">
+         <form action="/actions/users/update-theme.php" method="post">
             <ul class="setting-options">
-               <li>Dark Theme<input class="checkbox" type="checkbox" name="" id=""><div class="slider"><div class="circle"></div></div></li>
+               <li>Dark Theme
+                  <input class="checkbox" type="checkbox" name="dark_theme" id="dark_theme" <?= $isDark ? 'checked' : '' ?> onchange="this.form.submit()">
+                  <div class="slider"><div class="circle"></div></div>
+               </li>
             </ul>
          </form>
       </div>
