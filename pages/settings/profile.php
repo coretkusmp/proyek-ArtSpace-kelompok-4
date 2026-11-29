@@ -43,7 +43,7 @@
             
             <ul class="footer-profile">
                <a href="edit-profile.php"><li><button type="button"><i></i> Edit Profil</button></li></a>
-               <a href="#"><li><button type="button"><i></i> Kelola Postingan</button></li></a>
+               <a href="/pages/admin.php"><li><button type="button"><i></i> Kelola Postingan</button></li></a>
                <a href="#"><li><button type="button"><i></i> Logout</button></li></a>
                <a href="#"><li><button type="button"><i></i> Delete Account</button></li></a>
             </ul>
