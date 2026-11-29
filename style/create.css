@@ -37,6 +37,7 @@ input.inputImage::file-selector-button{
 form{
    display: flex;
    flex-direction: column;
+   height: 50vw;
 }
 
 form .form-header{
