@@ -77,6 +77,7 @@ nav ul a li.defaultButton{
 }
 
 nav ul a li.defaultButton:hover{
+   transition-duration: .5s;
    color: blue;
    transition-duration: 300ms;
 }
@@ -115,6 +116,7 @@ nav ul a li.loginSignUpButton{
 }
 
 nav ul a li.loginSignUpButton:hover{
+   transition-duration: .5s;
    background-color: var(--button-blue-hover);
 }
 /*? navbar */
@@ -131,7 +133,8 @@ nav ul a li.loginSignUpButton:hover{
 .content .sidebar{
    padding: 2vw 2vw;
    background-color: white;
-   height: 50vw;
+   display: flex;
+   align-items: stretch;
    border: 1px solid black;
 }
 
@@ -153,12 +156,14 @@ nav ul a li.loginSignUpButton:hover{
 }
  
 .content .sidebar ul a:hover{
+   transition-duration: .5s;
    background-color: var(--newa);
    font-weight: bold;
    transition-duration: 300ms;
 }
 
-.content .sidebar ul a:hover li{
+.content .sidebar ul a:hover 
+transition-duration: .5s;li{
    transition-duration: 300ms;
    color: white;
 }
@@ -248,6 +253,7 @@ footer #footer-inner-2 ul a{
 }
 
 footer #footer-inner-2 ul a:hover{
+   transition-duration: .5s;
    transition-duration: 300ms;
    text-decoration: underline;
    color: blue;
@@ -272,6 +278,7 @@ footer #footer-inner-3 ul a{
 }
 
 footer #footer-inner-3 ul a:hover{
+   transition-duration: .5s;
    transition-duration: 300ms;
    text-decoration: underline;
    color: blue;
