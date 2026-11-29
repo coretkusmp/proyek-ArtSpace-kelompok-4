@@ -1,3 +1,5 @@
+@import url(color-variable.css);
+
 ul.settings{
    display: flex;
    flex-direction: column;
@@ -18,3 +20,127 @@ ul.settings a li{
    background-color: white;
    padding: 1vw;
 }
+
+.setting-options{
+   display: flex;
+   flex-direction: column;
+   gap: 1vw;
+   border: 1px solid black;
+   list-style: none;
+   padding: 1vw;
+   width: 75vw;
+}
+
+.setting-options li{
+   display: flex;
+   align-items: center;
+   border: 1px solid black;
+   list-style: none;
+   padding: .5vw;
+}
+
+.slider{
+   transition-duration: .5s;
+   position: relative;
+   left: -1.75vw;
+   border-radius: 10vw;
+   background-color: rgba(0, 0, 0, 0);
+   width: 4vw;
+   height: 2vw;
+   border: 1px solid black;
+   pointer-events: none;
+}
+
+.circle{
+   transition-duration: .5s;
+   position: relative;
+   left: 0vw;
+   background-color: white;
+   border: 1px solid black;
+   width: 2vw;
+   height: 2vw;
+   border-radius: 1vw;
+}
+
+.checkbox:checked + .slider .circle{
+   transition-duration: .5s;
+   left: 2vw;
+}
+
+.checkbox:checked + .slider{
+   transition-duration: .5s;
+   background-color: var(--newa);
+}
+
+.checkbox{
+   position: relative;
+   left: 3vw;
+   width: 5vw;
+   height: 3vw;
+   opacity: 0;
+}
+
+.change-password{
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   margin-top: 1vw;
+   border: 1px solid black;
+   background-color: rgba(0, 0, 0, 0);
+   width: 80vw;
+   height: 30vw;
+}
+
+.change-password ul{
+   list-style: none;
+   padding: 0vw 1vw;
+   display: flex;
+   align-items: center;
+   flex-direction: column;
+   gap: 1vw;
+}
+
+.change-password ul li{
+   display: flex;
+   align-items: center;
+   width: 30vw;
+   justify-content: space-between;
+}
+
+.change-password ul li input{
+   width: 15vw;
+   height: 1.5vw;
+}
+
+input[type='submit']{
+   width: 30vw;
+   height: 2vw;
+   border-radius: 1vw;
+   border: 1px solid black;
+   background-color: var(--button-blue);
+   color: white;
+}
+
+input[type='submit']:hover{
+   background-color: var(--button-blue-hover);
+   font-weight: bold;
+}
+
+.cancel{
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   width: 30vw;
+   height: 2vw;
+   border-radius: 1vw;
+   border: 1px solid black;
+   background-color: var(--cancel);
+   color: white;
+   text-decoration: none;
+}
+
+.cancel:hover{
+   background-color: var(--cancel-hover);
+   font-weight: bold;
+}
+

@@ -34,11 +34,11 @@
       <ul class="settings">
          <a href="profile.php">
             <li>Edit Profil & Informasi Akun</li>
-         </a><a href="#">
+         </a><a href="safety.php">
             <li>Keamanan & Ubah Kata Sandi</li>
-         </a><a href="#">
+         </a><a href="notifications.php">
             <li>Preferensi Notifikasi</li>
-         </a><a href="#">
+         </a><a href="theme.php">
             <li>Pengaturan Tampilan & Tema</li>
          </a>
       </ul>
