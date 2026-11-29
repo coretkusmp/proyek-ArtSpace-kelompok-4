@@ -32,20 +32,22 @@
    <div class="content">
       <?php require_once __DIR__ . "/../../components/sidebar.php" ?>
       <div class="mainContent">
-      <ul>
-         <li class="profile"><img src="" alt="Profil"></li>
-         <li><p></p></li>
-         <li><p></p></li>
-         <i class="fa-regular fa-camera"></i>
-         <li><input name="profile-picture" id="profile-picture" type="file" ></li>
-      </ul>
-
-      <ul class="footer-profile">
-         <a href="edit-profile.php"><li><button><i></i> Edit Profil</button></li></a>
-         <a href="#"><li><button><i></i> Kelola Postingan</button></li></a>
-         <a href="#"><li><button><i></i> Logout</button></li></a>
-         <a href="#"><li><button><i></i> Delete Account</button></li></a>
-      </ul>
+         <form action="">
+            <ul>
+               <li class="profile"><img src="" alt="Profil"></li>
+               <li><p></p></li>
+               <li><p></p></li>
+               <i class="fa-regular fa-camera"></i>
+               <li><input name="profile-picture" id="profile-picture" type="file" ></li>
+            </ul>
+            
+            <ul class="footer-profile">
+               <a href="edit-profile.php"><li><button><i></i> Edit Profil</button></li></a>
+               <a href="#"><li><button><i></i> Kelola Postingan</button></li></a>
+               <a href="#"><li><button><i></i> Logout</button></li></a>
+               <a href="#"><li><button><i></i> Delete Account</button></li></a>
+            </ul>
+         </form>
       </div>
    </div>
    <?php require_once __DIR__ . "/../../components/footer.php" ?>
